@@ -1,14 +1,14 @@
 public class Main {
     public static void main(String[] args) {
 
-        GameCharacter human = new GameCharacter("Human",120);
-        GameCharacter ghoul = new GameCharacter("Ghoul,",40);
+        GameCharacter human = new GameCharacter("Human",20);
+        GameCharacter ghoul = new GameCharacter("Ghoul,",20);
 
         int humanHP = human.getHitPoints();
         int ghoulHP = ghoul.getHitPoints();
 
         System.out.println("A scary-looking Ghoul runs towards you. You decide to attack.");
-        while (humanHP >= 0 && ghoulHP >= 0) {
+        while (humanHP > 0 && ghoulHP > 0) {
             ghoul.takeDamage(20);
             ghoulHP = ghoul.getHitPoints();
             if (ghoulHP <= 0){

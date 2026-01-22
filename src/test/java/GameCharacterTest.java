@@ -1,17 +1,20 @@
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-public class GameTest {
+import static org.junit.jupiter.api.Assertions.*;
+
+class GameCharacterTest {
 
     @Test
-    public void makeCharacter(){
+    void testCreateCharacter() {
         GameCharacter g = new GameCharacter("foo", 100);
         assertEquals("foo", g.getName());
     }
+
     @Test
-    public void damageCharacter() {
+    void testTakeDamage() {
         GameCharacter g = new GameCharacter("foo", 100);
         g.takeDamage(30);
         assertEquals(70, g.getHitPoints());
     }
+
 }
