@@ -3,6 +3,7 @@ public abstract class GameCharacter {
     private String name;
     private int hitpoint;
     private Weapon equiped;
+    public double dexterity;
 
     public GameCharacter(String name, int hitpoint) {
         this.name = name;
@@ -39,7 +40,9 @@ public abstract class GameCharacter {
     }
 
     public int attack(GameCharacter defender){
-        int damage = this.getEquiped().getDamage();
+        double maxDmg = this.getEquiped().getDamage();
+        double minDmg = (this.getEquiped().getDamage()*this.dexterity);
+        int damage = (int) (Math.random()*(maxDmg-minDmg)+minDmg);
         defender.takeDamage(damage);
         return damage;
     }
