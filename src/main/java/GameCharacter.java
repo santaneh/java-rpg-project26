@@ -1,29 +1,46 @@
-public class GameCharacter {
+public abstract class GameCharacter {
 
-    public String name;
-    public Integer hitpoint;
+    private String name;
+    private int hitpoint;
+    private Weapon equiped;
 
-    public GameCharacter(String name, Integer hitpoint) {
+    public GameCharacter(String name, int hitpoint) {
         this.name = name;
         this.hitpoint = hitpoint;
+        this.setEquiped("fist", 5);
     }
+
     public String getName() {
         return name;
+    }
+
+    public Weapon getEquiped() {
+        return equiped;
+    }
+
+    public void setEquiped(String name, int damage) {
+        this.equiped = new Weapon(name, damage);
     }
 
     public void setName(String name) {
         this.name = name;
     }
 
-    public Integer getHitPoints() {
+    public int getHitPoints() {
         return hitpoint;
     }
 
-    public void setHitPoints(Integer hitpoint) {
+    public void setHitPoints(int hitpoint) {
         this.hitpoint = hitpoint;
     }
 
-    public void takeDamage(Integer damage){
+    public void takeDamage(int damage){
         this.hitpoint -= damage;
+    }
+
+    public int attack(GameCharacter defender){
+        int damage = this.getEquiped().getDamage();
+        defender.takeDamage(damage);
+        return damage;
     }
 }
