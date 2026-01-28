@@ -1,15 +1,11 @@
 public class Weapon {
 
-    public String name;
-    public int damage;
+    private String name;
+    private int damage;
 
     public Weapon(String name, int damage) {
-        this.name = name;
-        this.damage = damage;
-    }
-    public Weapon() {
-        this.name = "fist";
-        this.damage = 20;
+        this.setName(name);
+        this.setDamage(damage);
     }
 
     public int getDamage() {

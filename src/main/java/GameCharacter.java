@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public abstract class GameCharacter {
 
     private String name;
@@ -6,8 +8,8 @@ public abstract class GameCharacter {
     public double dexterity;
 
     public GameCharacter(String name, int hitpoint) {
-        this.name = name;
-        this.hitpoint = hitpoint;
+        this.setName(name);
+        this.setHitPoints(hitpoint);
         this.setEquiped("fist", 5);
     }
 
@@ -35,14 +37,14 @@ public abstract class GameCharacter {
         this.hitpoint = hitpoint;
     }
 
-    public void takeDamage(int damage){
+    public void takeDamage(int damage) {
         this.hitpoint -= damage;
     }
 
-    public int attack(GameCharacter defender){
+    public int attack(GameCharacter defender) {
         double maxDmg = this.getEquiped().getDamage();
-        double minDmg = (this.getEquiped().getDamage()*this.dexterity);
-        int damage = (int) (Math.random()*(maxDmg-minDmg)+minDmg);
+        double minDmg = (this.getEquiped().getDamage() * this.dexterity);
+        int damage = (int) (new Random().nextDouble((maxDmg - minDmg + 1)) + minDmg);
         defender.takeDamage(damage);
         return damage;
     }
