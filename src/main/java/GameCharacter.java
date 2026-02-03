@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Random;
 
 public abstract class GameCharacter {
@@ -6,6 +7,7 @@ public abstract class GameCharacter {
     private int hitpoint;
     private Weapon equiped;
     public double dexterity;
+    public ArrayList<Weapon> inventory = new ArrayList<>();
 
     public GameCharacter(String name, int hitpoint) {
         this.setName(name);
@@ -15,6 +17,14 @@ public abstract class GameCharacter {
 
     public String getName() {
         return name;
+    }
+
+    public Weapon getInventory(int index) {
+        return inventory.get(index);
+    }
+
+    public void setInventory(Weapon item) {
+        this.inventory.add(item);
     }
 
     public Weapon getEquiped() {
@@ -47,5 +57,18 @@ public abstract class GameCharacter {
         int damage = (int) (new Random().nextDouble((maxDmg - minDmg + 1)) + minDmg);
         defender.takeDamage(damage);
         return damage;
+    }
+
+    public void heal(int num) {
+        this.hitpoint += num;
+    }
+
+
+    public String showInventory(){
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i <= this.inventory.size()-1; i++){
+            sb.append(String.format("Weapon %d %s",i ,getInventory(i).getName()));
+        }
+        return sb.toString();
     }
 }

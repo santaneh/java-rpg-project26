@@ -4,4 +4,5 @@ public class Player extends GameCharacter {
         super(name, hitpoint);
         this.dexterity = 0.8;
     }
+
 }
