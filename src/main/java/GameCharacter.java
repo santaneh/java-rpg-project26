@@ -34,6 +34,9 @@ public abstract class GameCharacter {
     public void setEquiped(String name, int damage) {
         this.equiped = new Weapon(name, damage);
     }
+    public void setEquiped(Weapon weapon) {
+        this.equiped = weapon;
+    }
 
     public void setName(String name) {
         this.name = name;
@@ -63,12 +66,16 @@ public abstract class GameCharacter {
         this.hitpoint += num;
     }
 
-
     public String showInventory(){
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i <= this.inventory.size()-1; i++){
-            sb.append(String.format("Weapon %d %s",i ,getInventory(i).getName()));
+        for (int i = 1; i <= this.inventory.size(); i++){
+            sb.append(String.format("Weapon %d %s \n",i ,getInventory(i-1).getName()));
         }
         return sb.toString();
+    }
+    public String deleteItem(int index){
+        String item = getInventory(index).getName();
+        inventory.remove(getInventory(index));
+        return item;
     }
 }
