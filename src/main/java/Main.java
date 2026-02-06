@@ -2,12 +2,36 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+
+        GameCharacter human = new Player("test", 50);
         Scanner scanner = new Scanner(System.in);
-        System.out.print("Your Name: ");
-        String name = scanner.nextLine();
-        GameCharacter human = new Player(name, 50);
-        human.setInventory(new Weapon("Fist", 10));
-        human.setInventory(new Weapon("Sword", 25));
+        String choice;
+
+        GameCharacter saved = (GameCharacter) Tools.loadGame("Save.sav");
+        if ( saved != null){
+            System.out.println("Old Save found do you want to load it? Yes(Y) or No(N)");
+            choice = scanner.nextLine();
+            if (choice.equalsIgnoreCase("y")) {
+                human = saved;
+                System.out.printf("Save file loaded your character name is %s\n", human.getName());
+                System.out.printf("%s has these items \n%s", human.getName(), human.showInventory());
+            }
+            else {
+                System.out.println("Save file not loaded starting game");
+                System.out.print("Your Name: ");
+                String name = scanner.nextLine();
+                human.setName(name);
+                human.setInventory(new Weapon("Fist", 10));
+                human.setInventory(new Weapon("Sword", 25));
+            }
+        }
+        else{
+            System.out.print("Your Name: ");
+            String name = scanner.nextLine();
+            human.setName(name);
+            human.setInventory(new Weapon("Fist", 10));
+            human.setInventory(new Weapon("Sword", 25));
+        }
 
         while (true) {
 
@@ -15,7 +39,7 @@ public class Main {
             System.out.printf("A scary-looking %s runs towards you. It has a %s in hand\n", enemy.getName(), enemy.getEquiped().getName());
             while (human.getHitPoints() > 0 && enemy.getHitPoints() > 0) {
                 System.out.println("Attack (Enter) or flee (q)?\n");
-                String choice = scanner.nextLine();
+                choice = scanner.nextLine();
 
                 if (choice.equalsIgnoreCase("q")) {
                     System.out.println("You decide to make a run for it.\n");
@@ -68,7 +92,7 @@ public class Main {
                 System.out.println("Game Over." + "Thanks for playing!");
                 break;
             }
-            String choice;
+
             while (true) {
                 System.out.println("Play again (Enter), Quit (Q), Inventory (I)?\n");
                 choice = scanner.nextLine();
@@ -78,6 +102,7 @@ public class Main {
                         choice = scanner.nextLine();
                         if (choice.equalsIgnoreCase("y")) {
                             try {
+                                Tools.saveGame(human,"Save.sav");
                                 System.out.println("Quitting and Saving game \n Saved Game!");
                                 break;
                             } catch (Exception e) {
@@ -93,6 +118,7 @@ public class Main {
 
 
                     System.out.println("Quit Game." + "Thanks for playing!");
+                    choice = "q";
                     break;
                 }
                 if (choice.equalsIgnoreCase("i")) {
