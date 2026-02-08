@@ -8,6 +8,17 @@ public class Tools {
     }
 
     public static void saveGame(Object player, String fileName) {
+
+        File file = new File(fileName);
+        File parentDir = file.getParentFile();
+
+        if (parentDir != null && !parentDir.exists()) {
+            boolean created = parentDir.mkdirs();
+            if (!created) {
+                System.err.println("Warning: Could not create directory: " + parentDir);
+            }
+        }
+
         try (ObjectOutputStream objOut = new ObjectOutputStream(new FileOutputStream(fileName))) {
             objOut.writeObject(player);
         } catch (IOException e) {
@@ -24,7 +35,7 @@ public class Tools {
             returnObj = objIn.readObject();
 
         } catch (FileNotFoundException e) {
-            System.out.println("File not found.");
+            return returnObj;
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

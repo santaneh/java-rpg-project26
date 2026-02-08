@@ -9,7 +9,7 @@ public class Npc extends GameCharacter {
         super.setEquiped(weaponames[new Random().nextInt(4)], (new Random().nextInt(30) + 10));
     }
 
-    static GameCharacter spawnNpc(){
+    static GameCharacter spawnNpc() {
         String[] names = {"Goblin", "Witch", "Ghoul", "Skeleton"};
         return new Npc(names[(new Random().nextInt(4))]);
     }

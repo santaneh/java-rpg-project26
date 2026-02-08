@@ -35,6 +35,7 @@ public abstract class GameCharacter implements Serializable {
     public void setEquiped(String name, int damage) {
         this.equiped = new Weapon(name, damage);
     }
+
     public void setEquiped(Weapon weapon) {
         this.equiped = weapon;
     }
@@ -67,14 +68,15 @@ public abstract class GameCharacter implements Serializable {
         this.hitpoint += num;
     }
 
-    public String showInventory(){
+    public String showInventory() {
         StringBuilder sb = new StringBuilder();
-        for (int i = 1; i <= this.inventory.size(); i++){
-            sb.append(String.format("Weapon %d %s \n",i ,getInventory(i-1).getName()));
+        for (int i = 1; i <= this.inventory.size(); i++) {
+            sb.append(String.format("Weapon %d %s \n", i, getInventory(i - 1).getName()));
         }
         return sb.toString();
     }
-    public String deleteItem(int index){
+
+    public String deleteItem(int index) {
         String item = getInventory(index).getName();
         inventory.remove(getInventory(index));
         return item;
