@@ -22,7 +22,7 @@ public class UI {
     }
 
     public static boolean saveFound(GameCharacter saved) {
-        UI.message("Old Save found do you want to load it? Yes(Y) or No(N)");
+        UI.message("Old save found do you want to load it? Yes(Y) or No(N)");
         choice = scanner.nextLine();
         if (choice.equalsIgnoreCase("y")) {
             UI.message("Save file loaded your character name is %s\n", saved.getName());
@@ -41,7 +41,7 @@ public class UI {
     }
 
     public static Boolean makeAttack() {
-        System.out.println("Attack (Enter) or flee (q)?\n");
+        System.out.println("Attack (Enter) or flee (Q)?\n");
         choice = scanner.nextLine();
         if (choice.equalsIgnoreCase("q")) {
             System.out.println("You decide to make a run for it.\n");
